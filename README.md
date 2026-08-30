@@ -158,6 +158,14 @@ npm install
 npm start
 ```
 
+### Current API surface
+
+The backend currently exposes `GET /`, `GET /health`, and a routing-only
+`POST /query` endpoint. The query endpoint validates the request, returns the
+selected specialist and matched routing terms, and asks for clarification when
+multiple specialist domains are equally relevant. It does not execute an AI
+agent yet.
+
 ---
 
 ## 🌍 Impact
@@ -176,7 +184,7 @@ FinCA is built for **India's underserved financial ecosystem**:
 - [x] KSCST SPP Synopsis submission
 - [ ] Core agent development (Tax + GST)
 - [ ] RAG pipeline with Indian tax law documents
-- [ ] FastAPI backend
+- [x] FastAPI backend foundation (health and query routing contract)
 - [ ] React frontend
 - [ ] Audit and Compliance agents
 - [ ] Full integration and testing

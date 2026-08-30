@@ -8,12 +8,12 @@ This sequence turns the current scaffold into one safe, testable vertical slice.
 - Return evidence and an ambiguity flag.
 - Cover specialist terms, punctuation, false substring matches, empty input, and cross-domain queries.
 
-## 2. API contract
+## 2. API contract (current branch)
 
-- Add typed request/response models and a `POST /query` endpoint.
-- Expose routing evidence and require clarification for ambiguous requests.
+- Add typed request/response models and a `POST /query` endpoint. **Complete.**
+- Expose routing evidence and require clarification for ambiguous requests. **Complete.**
 - Add readiness checks distinct from the liveness endpoint.
-- Test with mocked agents only; no network calls.
+- Test with mocked agents only; no network calls. **Contract tests complete.**
 
 ## 3. Tax vertical slice
 

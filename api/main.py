@@ -3,13 +3,17 @@
 FinCA – FastAPI Backend Entry Point
 """
 
-from fastapi import FastAPI
+from typing import Any
+
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+
+from api.contracts import QueryRequest, QueryResponse, QueryValidationError, route_request
 
 app = FastAPI(
     title="FinCA API",
     description="Multi-Agent Generative AI for CA Task Automation",
-    version="0.1.0",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -23,12 +27,26 @@ app.add_middleware(
 
 @app.get("/")
 async def root():
-    return {"message": "Welcome to FinCA API", "version": "0.1.0", "status": "development"}
+    return {"message": "Welcome to FinCA API", "version": "0.2.0", "status": "development"}
 
 
 @app.get("/health")
 async def health_check():
     return {"status": "healthy"}
+
+
+@app.post("/query", response_model=QueryResponse)
+async def query(payload: dict[str, Any]) -> dict[str, object]:
+    """Validate and route a query without executing a specialist agent yet."""
+
+    try:
+        request = QueryRequest.from_payload(payload)
+    except QueryValidationError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "invalid_request", "message": str(exc)},
+        ) from exc
+    return route_request(request).to_dict()
 
 
 # TODO: Add routers
