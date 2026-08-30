@@ -8,6 +8,8 @@ from langgraph.graph import StateGraph, END
 from typing import TypedDict, Annotated
 import operator
 
+from orchestrator.router import classify_query
+
 
 class FinCAState(TypedDict):
     """Shared state passed between all agents."""
@@ -20,18 +22,7 @@ class FinCAState(TypedDict):
 
 def route_query(state: FinCAState) -> str:
     """Route the user query to the appropriate agent."""
-    query = state["query"].lower()
-
-    if any(word in query for word in ["tax", "itr", "income", "tds", "deduction"]):
-        return "tax_agent"
-    elif any(word in query for word in ["gst", "invoice", "gstr", "hsn"]):
-        return "gst_agent"
-    elif any(word in query for word in ["audit", "balance sheet", "financial statement"]):
-        return "audit_agent"
-    elif any(word in query for word in ["compliance", "roc", "mca", "deadline"]):
-        return "compliance_agent"
-    else:
-        return "advisory_agent"
+    return classify_query(state["query"]).agent_type
 
 
 def build_graph():
